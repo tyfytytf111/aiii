@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Искусственный интеллект | Актуальность и история</title>
+    <link href="https://www.mgpu.ru/wp-content/uploads/2023/11/i.jpeg-1.jpg" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fffafc 0%, #fff5f7 100%);
+            color: #2c1810;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --burgundy-deep: #6a1b2a;
+            --burgundy-soft: #8e2c3d;
+            --burgundy-light: #c26373;
+            --burgundy-pale: #f5e1e5;
+            --white-pure: #ffffff;
+            --shadow-sm: 0 12px 28px rgba(106, 27, 42, 0.08);
+            --shadow-md: 0 20px 32px rgba(106, 27, 42, 0.12);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .header {
+            background: var(--burgundy-deep);
+            color: white;
+            padding: 2rem 0 1.8rem;
+            border-bottom: 5px solid #f0c0c8;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 6px;
+        }
+
+        .nav a {
+            color: #f9e2e7;
+            text-decoration: none;
+            margin-left: 1.8rem;
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav a:hover {
+            border-bottom-color: #ffcdd6;
+            color: white;
+        }
+
+        .hero {
+            background: var(--white-warm);
+            padding: 3.5rem 0 4rem;
+            border-bottom: 1px solid var(--burgundy-pale);
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-content h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--burgundy-deep);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content .accent {
+            color: var(--burgundy-soft);
+            border-left: 5px solid var(--burgundy-light);
+            padding-left: 1rem;
+            font-size: 1.2rem;
+            margin: 1.2rem 0;
+            font-weight: 500;
+        }
+
+        .hero-image {
+            flex: 0.9;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+            background: white;
+            border: 2px solid var(--burgundy-pale);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--burgundy-deep);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 48px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: var(--burgundy-soft);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(106, 27, 42, 0.2);
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--burgundy-pale);
+        }
+
+        .section-title {
+		font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--burgundy-deep);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--burgundy-light);
+            border-radius: 4px;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.6rem;
+            flex: 1 1 280px;
+            box-shadow: var(--shadow-sm);
+            transition: 0.2s;
+            border: 1px solid #f0d9de;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--burgundy-light);
+        }
+
+        .card h3 {
+            color: var(--burgundy-deep);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .card p, .card li {
+            color: #3c2a2a;
+        }
+
+        .history-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: var(--white-pure);
+            padding: 1.8rem;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .milestone {
+            border-left: 4px solid var(--burgundy-light);
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .milestone strong {
+            color: var(--burgundy-deep);
+            font-size: 1.2rem;
+        }
+
+        .links-block {
+            background: var(--white-pure);
+            border-radius: 36px;
+            padding: 2rem;
+            margin-top: 1rem;
+            border: 1px solid var(--burgundy-pale);
+        }
+
+        .gpt-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .gpt-card {
+            background: linear-gradient(135deg, #fff5f7, white);
+            border-radius: 24px;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            color: var(--burgundy-deep);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e3c2ca;
+            transition: 0.2s;
+        }
+
+        .gpt-card:hover {
+            background: var(--burgundy-deep);
+            color: white;
+            border-color: var(--burgundy-deep);
+            transform: scale(1.02);
+        }
+
+        .image-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+
+        .image-row .img-card {
+            flex: 1 1 220px;
+            background: white;
+            border-radius: 28px;
+            padding: 0.8rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--burgundy-soft);
+            font-weight: 500;
+        }
+
+        .image-row img {
+            border-radius: 20px;
+            width: 100%;
+            object-fit: cover;
+            height: 150px;
+            margin-bottom: 0.6rem;
+            border: 1px solid #ffe3e8;
+        }
+
+        footer {
+            background: var(--burgundy-deep);
+            color: #f4dadf;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        max-width: 780px {
+            .container {
+                padding: 0 20px;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .nav a {
+                margin-left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class=
+		"container">
+            <div class="logo">
+                <h1>🧠 AI•Renaissance</h1>
+                <p>искусственный интеллект — двигатель современности</p>
+            </div>
+            <div class="nav">
+                <a href="#history">История</a>
+                <a href="#relevance">Актуальность</a>
+                <a href="#spheres">Сферы жизни</a>
+                <a href="#gpt-chats">GPT чаты</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h2>Искусственный интеллект<
+еняет наш мир</h2>
+                <div class="accent">От лабораторий до повседневности — AI уже здесь, и это только начало.</div>
+                <p>Актуальность искусственного интеллекта сегодня сравнима с изобретением электричества. Он трансформирует науку, бизнес, искусство и быт. Узнайте, как ИИ стал неотъемлемой частью XXI века.</p>
+                <a href="#spheres" class="btn">✨ Исследовать применение</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://www.mgpu.ru/wp-content/uploads/2023/11/i.jpeg-1.jpg" alt="Абстрактный интеллект" style="background: #e9d4da;">
+                <small style="display: block; margin-top: 8px; color:#7a4c57;">ИИ — симбиоз данных и алгоритмов</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- ИСТОРИЯ -->
+    <section id="history">
+        <div class="container">
+            <h2 class="section-title">📜 История создания ИИ</h2>
+            <div class="history-timeline">
+                <div class="milestone"><strong>1950 — Тест Тьюринга</strong> — Алан Тьюринг задаёт вопрос: «Может ли машина мыслить?»</div>
+                <div class="milestone"><strong>1956 — Дартмутская конференция</strong> — Термин «искусственный интеллект» официально введён.</div>
+                <div class="milestone"><strong>1997 — Deep Blue побеждает Каспарова</strong> — компьютер обыгрывает чемпиона мира по шахматам.</div>
+                <div class="milestone"><strong>2012 — Эра глубокого обучения</strong> — AlexNet произвёл революцию в компьютерном зрении.</div>
+                <div class="milestone"><strong>2016 — AlphaGo от DeepMind</strong> — победа над Ли Седолем в Го.</div>
+                <div class="milestone"><strong>2020–2025 — Генеративный AI взрыв</strong> — ChatGPT, GPT-4, Midjourney.</div>
+            </div>
+            <div class="image-row">
+                <div class="img-card"><img src="https://avatars.mds.yandex.net/i?id=423ad422293801eb4a6daba00f9a3a69_l-4347893-images-thumbs&n=13" alt="Ретро компьютер"><span>⏳ Первые ЭВМ</span></div>
+                <div class="img-card"><img src="https://www.unisender.com/wp-content/uploads/2023/04/chto-takoe-nejroset.jpg" alt="Нейросеть"><span>🧬 Нейронные сети</span></div>
+                <div class="img-card"><img src="https://avatars.mds.yandex.net/i?id=cca39d56d27ec929ce057ad399d2a7c3_l-4250988-images-thumbs&n=13" alt="Робототехника"><span>🤖 Роботы с AI</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АКТУАЛЬНОСТЬ -->
+    <section id="relevance" style="background: #fff8f9;">
+        <div class="container">
+            <h2 class="section-title">⚡ Чем ИИ актуален сегодня?</h2>
+            <div class="card-grid">
+                <div class="card"><h3>📊 Обработка Big Data</h3><p>AI анализирует огромные массивы данных, находя закономерности в медицине, финансах и климате.</p></div>
+                <div class="card"><h3>🧬 Персонализация</h3><p>Рекомендательные системы, голосовые помощники, автономные автомобили.</p></div>
+                <div class="card"><h3>🏥 Прорывы в здоровье</h3><p>Диагностика рака по снимкам МРТ с точностью 94%, открытие новых лекарств.</p></div>
+                <div class="card"><h3>🎨 Генеративное творчество</h3><p>Нейросети пишут стихи, генерируют видео, код и дизайн.</p></div>
+            </div>
+            <div class="hero-content" style="margin-top: 2rem;">
+                <div class="accent">«Искусственный интеллект станет главным двигателем экономического роста в ближайшие 10 лет» — Всемирный экономический форум</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СФЕРЫ ЖИЗНИ -->
+    <section id="spheres">
+        <div cl
+		ass="container">
+            <h2 class="section-title">🌍 В каких сферах жизни используется ИИ</h2>
+            <div class="card-grid">
+                <div class="card"><h3>🏥 Медицина</h3><ul style="margin-left: 1.2rem;"><li>Диагностика заболеваний</li><li>Роботизированная хирургия</li></ul></div>
+                <div class="card"><h3>🚗 Транспорт</h3><ul style="margin-left: 1.2rem;"><li>Автопилоты Tesla</li><li>Оптимизация маршрутов</li></ul></div>
+                <div class="card"><h3>💰 Финансы</h3><ul style="margin-left: 1.2rem;"><li>Антифрод-системы</li><li>Алгоритмический трейдинг</li></ul></div>
+                <div class="card"><h3>🎓 Образование</h3><ul style="margin-left: 1.2rem;"><li>Адаптивное обучение</li><li>Тьюторы на основе LLM</li></ul></div>
+                <div class="card"><h3>🎬 Искусство</h3><ul style="margin-left: 1.2rem;"><li>Генерация изображений</li><li>Музыкальные композиции</li></ul></div>
+                <div class="card"><h3>🏭 Промышленность</h3><ul style="margin-left: 1.2rem;"><li>Предиктивная аналитика</li><li>Роботизация заводов</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ССЫЛКИ НА GPT ЧАТЫ (ТРИ РАБОЧИЕ ССЫЛКИ) -->
+    <section id="gpt-chats">
+        <div class="container">
+            <h2 class="section-title">🔗 Популярные AI-чаты / GPT</h2>
+            <div class="links-block">
+                <p style="margin-bottom: 0.5rem; font-weight: 500;">Три рабочие ссылки на лучшие языковые модели:</p>
+                <div class="gpt-links">
+                    <a href="https://airocket.site/?g=1&utm_source=yandex&utm_medium=cpc&utm_campaign=116827502&utm_content=16723022471&utm_term=---autotargeting&yclid=2532456361538093055" target="_blank" rel="noopener noreferrer" class="gpt-card">🤖 ChatGPT (OpenAI)</a>
+                    <a href="https://www.deepseek.com/en/" target="_blank" rel="noopener noreferrer" class="gpt-card">🧠 DeepSeek</a>
+                    <a href="https://claude-code-ai.ru/?etext=2202.H72CuVQYzpfF3m-E-ntVvV2gn0aFgWmj6_J1JAw1cm-2w_j3KNbsgG7ZIRcn2G5cbnRhYWtibGJhcXVua2NrYw.b2f7db3bb45ac557ba05b856859690da3e9c30be&yclid=13161165747708231679&ybaip=1" target="_blank" rel="noopener noreferrer" class="gpt-card">🍃 Claude AI</a>
+                </div>
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФИНАЛ -->
+    <footer>
+        <div class="container">
+            <p>🧠 Искусственный интеллект: прошлое, настоящее, будущее | Сайт создан с любовью к технологиям</p>
+            <p style="margin-top: 10px; opacity: 0.8;">© 2025 AI Актуальность — все материалы носят информационный характер.</p>
+        </div>
+    </footer>
+</body>
+</html>
+		
+		
+		
+	
